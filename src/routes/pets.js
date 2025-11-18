@@ -18,5 +18,28 @@ router.get("/:id", (req, res) => {
   res.json(pet);
 });
 
-// NOTE: POST volontairement absent pour test rouge
+// POST /pets
+router.post("/", (req, res) => {
+  const { name, tag } = req.body;
+  
+  // Validation selon le schéma NewPet du petstore.yaml:
+  // - name et tag sont required
+  // - name et tag doivent être des strings
+  if (!name || typeof name !== 'string' || name.trim() === '') {
+    return res.status(400).json({ message: "Invalid input" });
+  }
+  
+  if (!tag || typeof tag !== 'string' || tag.trim() === '') {
+    return res.status(400).json({ message: "Invalid input" });
+  }
+  
+  try {
+    const newPet = pets.add({ name, tag });
+    // Réponse 201 avec le schéma Pet (id, name, tag)
+    res.status(201).json(newPet);
+  } catch (error) {
+    res.status(400).json({ message: "Invalid input" });
+  }
+});
+
 export default router;

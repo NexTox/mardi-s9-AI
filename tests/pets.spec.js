@@ -21,3 +21,45 @@ test("Pets API - POST /pets creates a pet (RED au départ)", async (t) => {
   assert.equal(res.status, 201);
   assert.ok('id' in res.body, 'response should contain id');
 });
+
+test("Pets API - POST /pets returns 400 when name is missing", async (t) => {
+  const res = await request(app)
+    .post("/pets")
+    .send({ tag: "dog" });
+  assert.equal(res.status, 400);
+});
+
+test("Pets API - POST /pets returns 400 when tag is missing", async (t) => {
+  const res = await request(app)
+    .post("/pets")
+    .send({ name: "Buddy" });
+  assert.equal(res.status, 400);
+});
+
+test("Pets API - POST /pets returns 400 when name is not a string", async (t) => {
+  const res = await request(app)
+    .post("/pets")
+    .send({ name: 123, tag: "dog" });
+  assert.equal(res.status, 400);
+});
+
+test("Pets API - POST /pets returns 400 when tag is not a string", async (t) => {
+  const res = await request(app)
+    .post("/pets")
+    .send({ name: "Buddy", tag: 456 });
+  assert.equal(res.status, 400);
+});
+
+test("Pets API - POST /pets returns 400 when name is empty string", async (t) => {
+  const res = await request(app)
+    .post("/pets")
+    .send({ name: "  ", tag: "dog" });
+  assert.equal(res.status, 400);
+});
+
+test("Pets API - POST /pets returns 400 when tag is empty string", async (t) => {
+  const res = await request(app)
+    .post("/pets")
+    .send({ name: "Buddy", tag: "  " });
+  assert.equal(res.status, 400);
+});
